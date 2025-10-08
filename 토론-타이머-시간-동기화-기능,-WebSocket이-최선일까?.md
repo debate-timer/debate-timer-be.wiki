@@ -17,12 +17,12 @@
 저희는 더 적합한 기술에 대해 이야기를 해보기 위해 토론을 기획했습니다.
 
 ### 2.1. 토론 목적
-- ‘시간 동기화 기능’ 기능에서 적합한 기술 조사 및 논의
+- ‘시간 동기화’ 기능에서 적합한 기술 조사 및 논의
 - 토론을 통한 개발 방법 논의가 얼마나 효율적인지 파악
 
-### 2.2 토론 방식
+### 2.2. 토론 방식
 - 입론 - 주도권 토론 - 자유토론 - 최종 발안을 찬성/반대가 번갈아가며 진행
-- '토론 타이머' 서비스를 이용해 토론 진행
+- [토론 타이머 서비스](https://www.debate-timer.com/share?data=eJzdlE9LwzAYxr9KyLmH%2BgfRXsS5CoJrpa0Iiki2Za6spqWdqIyC4PSgAz2IONikKoIHDxVUJviJ2uw7mC5zUymCx3kqefrkfZ%2Ffm7Q1aBahNCnOCNAkJRtKNUjQNoYSzBogI4PucRDfBFCA1X0nUedXdEPNLa7JTEJbmBQRE7kJdA8PaPs5fugAetqKwjqIz5pRJ%2Bw2LwB7xCf3AljFed0uVHCVGQF9adF6QNvv0VtjltVzXNszMNpWeAAaPtL6E9MLNvmqx%2BFV3Dhg%2Bi5yiUm2MtiyoFRClocFWDKJ6ZW%2FSD6LjvIW27heg14VkUJSY1lTdVbBczAulA2ORq%2BPOGre3utLiqrl5pYSejNpPTYtsre92qxYfyIZeUHV5E1ZyQ58E2ISeodU2RZf%2BM05NI77G1xcxm4CCyWyY1kDSXcwqjDYT9lL1tjly6THAG1eVf4rWuqp3b3HZ%2FXotTG8qqMNmXp%2B%2Fw1SkVcMrRf6xz09p60ghdFYzMmbmTldHqbiLTjotxQ82IQopuSaEv88evaTuj0Ccdiil52Rn3vqFzTyhBv%2BB38bXGo%3D)를 이용해 토론 진행
 <img height="400" alt="image" src="https://github.com/user-attachments/assets/f9f8f411-4c9f-4893-9e57-d102142d0727" />
 
 
@@ -33,7 +33,7 @@
 ### 3.1. 미래 확장성 확보 및 개발 용이성
 현재는 타이머 동기화만 필요하지만, 향후 새로운 실시간 기능이 추가될 가능성을 고려해야 합니다.
 
-* **단일 커넥션 통합**: WebSocket은 하나의 연결(커넥션)을 통해 다양한 실시간 기능을 처리할 수 있어, 기능이 늘어날 때마다 새로운 연결 방식(예: SSE/HTTP의 복합 사용)을 추가하는 것보다 장기적으로 개발 및 운영 리소스 관점에서 유리합니다.
+* **단일 커넥션 통합**: WebSocket은 하나의 연결(커넥션)을 통해 다양한 실시간 기능을 처리할 수 있어, 기능이 늘어날 때마다 새로운 연결 방식(예: SSE + HTTP의 복합 사용)을 추가하는 것보다 장기적으로 개발 및 운영 리소스 관점에서 유리합니다.
 * **기술 성숙도**: 이미 WebSocket 관련 라이브러리가 풍부하게 제공되므로, 기술적 복잡도에 대한 우려는 크지 않으며, 네트워크가 끊겼을 때 재시도 로직을 직접 구현할 수 있는 기반을 제공합니다.
 
 ### 3.2. 실시간 통신 효율
@@ -51,7 +51,7 @@
 * **비정상 종료 시 문제**: 유저가 브라우저를 닫아도 서버가 이를 인지하지 못하고 불필요하게 TCP 연결을 유지할 수 있으며, 이에 대한 대응책 마련이 필요합니다.
 * **확장성의 제약**: WebSocket 연결 유지는 서버에 상태성(Statefulness)을 부여하며, 스케일 아웃 시 스티키 세션(Sticky Session) 설정이 요구되어 향후 트래픽 증가 시 병목 지점이 될 수 있습니다.
 
-### 4.2. 더 나은 대안: FCM (데이터 메시지 전용 라이브러리)
+### 4.2. 더 나은 대안: FCM (데이터 메시지 전용 서비스)
 FCM은 단순히 푸시 알림뿐만 아니라 데이터 메시지(JSON 페이로드) 전송에도 사용되는 **안정적인 메시지 브로커**입니다.
 
 * **자체 서버 리소스 절감**: FCM 서버를 활용하면 자체 서버를 경유하지 않고 클라이언트 간에 이벤트를 전달할 수 있으므로, 추가적인 서버 리소스 소모가 거의 없습니다.
